@@ -46,6 +46,37 @@ const SITE = {
   ],
 };
 
+/* ---------- Joke pop-up ads ----------
+   Each ad pops up on the listed pages after `delay` milliseconds.
+     pages: page names without ".html" ("index" is the homepage)
+     text:  the ad's words; the link is added after it
+     link:  where clicking goes (opens in a new tab); "#" = placeholder that goes nowhere
+     linkText: optional, what the link says (defaults to the link itself)
+     theme: optional color scheme, e.g. "pink" (see .ad-box.theme-* in site.css)
+   If several ads match a page, one is picked at random each visit. */
+const ADS = [
+  {
+    id: "wedding-venue",
+    pages: ["index"],
+    delay: 2500,
+    image: "images/ad-wedding-venue.jpg",
+    imageAlt: "A grand cathedral wedding with the bride and groom at the altar",
+    text: "Having trouble finding a wedding venue that will satisfy your catholic siblings? Visit our website at",
+    link: "https://www.allsaintsappleton.org/",
+  },
+  {
+    id: "perm",
+    pages: ["asian"],
+    delay: 2500,
+    theme: "pink",
+    image: "images/ad-perm.jpg",
+    imageAlt: "A woman in hair curlers striking a karate pose",
+    text: "Is your hair straight and Asian? Try a perm! Come see us at",
+    link: "#", // TODO: real link coming later
+    linkText: "xxxxxxxx",
+  },
+];
+
 /* ---------- Helpers ---------- */
 
 const AGE_KEY = "mjk-age-ok";
@@ -251,6 +282,48 @@ function randomJokeBox() {
   showOne();
 }
 
+/* Pops up one of the joke ads from the ADS list after a short delay. */
+function jokeAds() {
+  const here = currentPageKey();
+  const matches = ADS.filter((ad) => ad.pages.includes(here));
+  if (!matches.length) return;
+  const ad = matches[Math.floor(Math.random() * matches.length)];
+
+  setTimeout(() => {
+    // Don't pile on top of the 18+ check.
+    if (document.querySelector(".age-gate")) return;
+
+    const close = el("button", { class: "ad-close", type: "button", "aria-label": "Close ad", text: "✕" });
+    const placeholder = !ad.link || ad.link === "#";
+    const link = el("a", {
+      href: placeholder ? "#" : ad.link,
+      target: placeholder ? false : "_blank",
+      rel: placeholder ? false : "noopener",
+      text: ad.linkText || ad.link,
+    });
+    if (placeholder) link.addEventListener("click", (e) => e.preventDefault());
+    const box = el("div", { class: "ad-box" + (ad.theme ? " theme-" + ad.theme : ""), role: "dialog", "aria-modal": "true", "aria-label": "Advertisement" }, [
+      close,
+      el("div", { class: "ad-label", text: "ADVERTISEMENT" }),
+      ad.image ? el("img", { src: ad.image, alt: ad.imageAlt || "" }) : null,
+      el("p", { class: "ad-text" }, [ad.text + " ", link]),
+    ]);
+    const overlay = el("div", { class: "ad-overlay" }, [box]);
+
+    const dismiss = () => {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+    };
+    const onKey = (e) => { if (e.key === "Escape") dismiss(); };
+    close.addEventListener("click", dismiss);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) dismiss(); });
+    document.addEventListener("keydown", onKey);
+
+    document.body.append(overlay);
+    close.focus();
+  }, ad.delay || 2500);
+}
+
 /* Small footer on every page. */
 function footer() {
   const main = document.querySelector(".main-content");
@@ -259,7 +332,7 @@ function footer() {
 }
 
 /* ---------- Turn features on/off here ---------- */
-const FEATURES = [sidebar, categoryCards, ageGate, jokeTools, randomJokeBox, footer];
+const FEATURES = [sidebar, categoryCards, ageGate, jokeTools, randomJokeBox, jokeAds, footer];
 
 document.addEventListener("DOMContentLoaded", () => {
   for (const feature of FEATURES) {

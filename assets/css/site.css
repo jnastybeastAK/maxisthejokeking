@@ -335,6 +335,103 @@ html.js:not(.age-ok) body[data-nsfw] .main-content {
 .age-gate-box p { color: var(--muted); margin: 0 0 1.5rem; }
 .age-gate-box .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
 
+/* ---------- Joke pop-up ads (built by site.js from the ADS list) ----------
+   Deliberately tacky. */
+
+.ad-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  animation: ad-fade 0.25s ease-out;
+}
+
+.ad-box {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #1d4ed8;
+  border: 6px dashed #ffe600;
+  border-radius: 6px;
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: 0 0 0 4px #ff2d2d, 0 30px 80px rgba(0, 0, 0, 0.6);
+  animation: ad-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.ad-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.6rem;
+}
+
+.ad-box img {
+  width: 100%;
+  max-height: 45vh;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 3px solid #ffe600;
+}
+
+/* Color schemes: add theme: "pink" (etc.) to an ad in site.js */
+.ad-box.theme-pink {
+  background: radial-gradient(circle at 50% 0%, #ff4fd8, #c3007a 70%);
+  border-color: #00f0ff;
+  box-shadow: 0 0 0 4px #ffe600, 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.ad-box.theme-pink img { border-color: #00f0ff; }
+
+.ad-text {
+  margin: 1rem 0 0.25rem;
+  font-family: Impact, "Arial Black", "Segoe UI", sans-serif;
+  font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+  line-height: 1.2;
+  color: #ffe600;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.ad-text a {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: #ffe600;
+  text-transform: none;
+  word-break: break-all;
+  animation: ad-blink 0.8s steps(1, end) infinite;
+}
+.ad-text a:hover { color: #ff2d2d; animation: none; }
+
+.ad-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #ff2d2d;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 1;
+}
+.ad-close:hover { background: #ff5a5a; }
+
+@keyframes ad-fade { from { opacity: 0; } }
+@keyframes ad-pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } }
+@keyframes ad-blink { 50% { color: #fff; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-overlay, .ad-box, .ad-text a { animation: none; }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
