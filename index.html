@@ -2,125 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Max Is The Joke King</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* SIDEBAR */
-    .sidebar {
-      width: 230px;
-      background: #1e293b;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid rgba(148, 163, 184, 0.3);
-    }
-
-    .sidebar h2 {
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
-      letter-spacing: 0.05em;
-      opacity: 0.9;
-    }
-
-    .menu a {
-      display: block;
-      padding: 0.6rem 0.3rem;
-      margin-bottom: 0.3rem;
-      border-radius: 6px;
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.95rem;
-      opacity: 0.85;
-    }
-
-    .menu a:hover {
-      background: #334155;
-      opacity: 1;
-    }
-
-    /* MAIN CONTENT */
-    .main-content {
-      flex-grow: 1;
-      padding: 2.5rem;
-      text-align: center;
-    }
-
-    .title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 2rem;
-      font-weight: 700;
-    }
-
-    .hero-image {
-      width: 80%;
-      max-width: 700px;
-      border-radius: 20px;
-      border: 2px dashed rgba(148, 163, 184, 0.4);
-      padding: 1rem;
-      margin-top: 1rem;
-      opacity: 0.65;
-    }
-
-    .placeholder-note {
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      opacity: 0.6;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        flex-direction: column;
-      }
-
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
-      }
-
-      .main-content {
-        padding: 1.5rem;
-      }
-    }
-  </style>
+  <title>Max Is The Joke King</title>
+  <meta name="description" content="Short jokes, long jokes, puns and a back room for the dirty stuff. Curated by Max, the Joke King." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script src="assets/js/site.js"></script>
 </head>
-
 <body>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <h2>Menu</h2>
-
-    <div class="menu">
-      <a href="short-jokes.html">Short Jokes</a>
-      <a href="long-jokes.html">Long Jokes</a>
-      <a href="Tom-jokes.html">Tom Jokes</a>
-      <a href="asian.html">Asian Jokes</a>
-      <a href="dirty-jokes.html">Dirty Jokes</a>
-    </div>
-  </aside>
-
-  <!-- MAIN CONTENT -->
+  <!-- The sidebar menu is added by assets/js/site.js -->
   <main class="main-content">
-    <div class="title">MKC: King of the Jokes</div>
 
-    <!-- Replace this with your actual picture later -->
-    <img
-      src="images/homepage3.jpg"
-      alt="Homepage image goes here"
-      class="hero-image"
-    />
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MKC: King of the Jokes</p>
+        <h1>Max Is The Joke King</h1>
+        <p class="tagline">Short ones, long ones, terrible puns, and a back room for the filthy stuff.</p>
+        <a class="button" href="#categories">Pick a category ↓</a>
+      </div>
+      <img
+        src="images/homepage3.jpg"
+        alt="Cartoon of a packed bar full of classic joke characters: a rabbi, a priest and a monk, a horse drinking a beer, a tiny pianist, dolphins and a chicken crossing the road outside"
+        class="hero-image"
+        width="1200" height="800"
+      />
+    </section>
+
+    <!-- Filled in by randomJokeBox() in site.js -->
+    <section class="random-joke" data-random-joke hidden aria-live="polite">
+      <h2>🎲 Random joke</h2>
+      <p class="joke-text"></p>
+      <div class="actions">
+        <button class="button" type="button" data-random-again>Another one</button>
+        <span class="joke-source"></span>
+      </div>
+    </section>
+
+    <!-- Cards are built from the page list in site.js -->
+    <h2 class="section-title" id="categories">Clean jokes</h2>
+    <div class="card-grid" data-cards="clean"></div>
+
+    <h2 class="section-title">NSFW <span class="badge">18+</span></h2>
+    <div class="card-grid" data-cards="nsfw"></div>
+
   </main>
-
 </body>
 </html>
